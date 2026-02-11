@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Francis ❤️ Heart</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 80px;
+    font-size: 42px;
+    color: white;
+}
+
+p {
+    font-size: 20px;
+    color: white;
+    width: 75%;
+    margin: auto;
+    line-height: 1.6;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 20px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff2e63;
+    color: white;
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff2e63;
+    position: absolute;
+}
+
+.kiss {
+    position: absolute;
+    font-size: 30px;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.heartFloat {
+    position: absolute;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/8nYBXYG0K4E?autoplay=1&loop=1&playlist=8nYBXYG0K4E"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<h1>Francis ❤️ Heart</h1>
+
+<p>
+Heart, ever since you came into my life,  
+you brought life into mine.  
+
+You made my simple days brighter,  
+my hard days lighter,  
+and my heart fuller than ever before.  
+
+Every moment with you feels special.  
+And I want to make more memories with you...
+</p>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<button id="yesBtn" onclick="explodeKisses()">YES 💕</button>
+<button id="noBtn">No 😅</button>
+
+<script>
+// Moving No Button
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+});
+
+// Floating hearts background
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heartFloat");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+setInterval(createHeart, 500);
+
+// Exploding kisses
+function explodeKisses() {
+    for (let i = 0; i < 40; i++) {
+        const kiss = document.createElement("div");
+        kiss.classList.add("kiss");
+        kiss.innerHTML = "😘💋";
+        kiss.style.left = window.innerWidth / 2 + "px";
+        kiss.style.top = window.innerHeight / 2 + "px";
+
+        let x = (Math.random() - 0.5) * 800 + "px";
+        let y = (Math.random() - 0.5) * 600 + "px";
+        kiss.style.setProperty("--x", x);
+        kiss.style.setProperty("--y", y);
+
+        document.body.appendChild(kiss);
+
+        setTimeout(() => {
+            kiss.remove();
+        }, 1200);
+    }
+
+    setTimeout(() => {
+        alert("YAYYY!! Francis ❤️ Heart FOREVER 💖😘");
+    }, 800);
+}
+</script>
+
+</body>
+</html>
